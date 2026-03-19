@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人空间 | 极简风格</title>
+    <link rel="stylesheet" href="style-new.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 极简头部 -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="site-title">
+                个人空间<span class="highlight">.</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">首页</a></li>
+                    <li><a href="#collections" class="nav-link">收藏</a></li>
+                    <li><a href="#tools" class="nav-link">工具</a></li>
+                    <li><a href="#about" class="nav-link">关于</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 个人介绍 -->
+        <section id="home" class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-avatar">
+                    Z
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Zhuanz</h1>
+                    <p class="hero-subtitle">学生 · 艺术爱好者 · 记录者</p>
+                    <div class="hero-tags">
+                        <span class="tag">四川大学</span>
+                        <span class="tag">艺术史</span>
+                        <span class="tag">前端</span>
+                        <span class="tag">包豪斯</span>
+                    </div>
+                    <p class="hero-description">
+                        一个极简的个人空间。这里是我的数字家园，也是日常使用的工具集合。
+                        去掉装饰，回归本质。功能优先，形式服从内容。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快速搜索 -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input type="text" id="searchInput" class="search-input" placeholder="搜索或输入网址...">
+                <button class="search-btn" id="quickSearch">前往</button>
+            </div>
+        </section>
+
+        <!-- 收藏网站 -->
+        <section id="collections" class="collections-section">
+            <div class="section-header">
+                <h2 class="section-title">网站收藏</h2>
+                <p class="section-subtitle">快速访问入口</p>
+            </div>
+            
+            <div class="collections-grid" id="collectionsGrid">
+                <!-- 动态添加 -->
+            </div>
+
+            <!-- 添加新网站 -->
+            <div class="add-collection-form">
+                <h3 class="form-title">添加网站</h3>
+                <div class="form-grid">
+                    <input type="text" id="siteName" class="form-input" placeholder="网站名称" required>
+                    <input type="url" id="siteUrl" class="form-input" placeholder="https://example.com" required>
+                    <select id="siteCategory" class="form-select">
+                        <option value="work">工作</option>
+                        <option value="study">学习</option>
+                        <option value="life">生活</option>
+                        <option value="art">艺术</option>
+                    </select>
+                    <button class="form-btn" id="addSiteBtn">
+                        <i class="fas fa-plus"></i> 添加
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工具区 -->
+        <section id="tools" class="tools-section">
+            <div class="section-header">
+                <h2 class="section-title">工具</h2>
+                <p class="section-subtitle">日常使用</p>
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="tool-title">今日日程</h3>
+                    <p class="tool-desc">查看今日安排</p>
+                    <div class="tool-content" id="todaySchedule">
+                        <!-- 动态添加 -->
+                    </div>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h3 class="tool-title">快速笔记</h3>
+                    <p class="tool-desc">记录临时想法</p>
+                    <textarea class="note-input" id="quickNote" placeholder="输入笔记..."></textarea>
+                    <button class="note-save" id="saveNote">保存</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 class="tool-title">链接</h3>
+                    <p class="tool-desc">生成短链接</p>
+                    <input type="text" class="link-input" id="linkInput" placeholder="输入长链接">
+                    <button class="link-btn" id="generateLink">生成</button>
+                    <div class="link-result" id="linkResult"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于 -->
+        <section id="about" class="collections-section">
+            <div class="section-header">
+                <h2 class="section-title">关于</h2>
+                <p class="section-subtitle">这个空间</p>
+            </div>
+            
+            <div class="add-collection-form">
+                <p style="margin-bottom: var(--space-4);">
+                    这是一个极简风格的个人空间。设计理念是：去掉不必要的装饰，专注于功能和内容。
+                </p>
+                <p style="margin-bottom: var(--space-4);">
+                    所有数据保存在本地浏览器中，不会上传到任何服务器。你可以安全地添加个人收藏网站。
+                </p>
+                <p>
+                    灵感来自极简主义和功能主义设计。形式服从功能，内容大于形式。
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-title">设计</h4>
+                    <p class="footer-text">极简主义<br>功能优先<br>无装饰</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">技术</h4>
+                    <p class="footer-text">HTML5/CSS3<br>JavaScript<br>本地存储</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">功能</h4>
+                    <p class="footer-text">网站收藏<br>快速搜索<br>日常工具</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 个人空间 | 极简风格</p>
+                <p class="design-credit">设计：形式服从功能</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

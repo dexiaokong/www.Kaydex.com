@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人空间 | 包豪斯风格</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="bauhaus-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-shape red"></div>
+                <div class="logo-shape yellow"></div>
+                <div class="logo-shape blue"></div>
+                <span class="logo-text">个人空间</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#about" class="nav-link">关于</a>
+                <a href="#collections" class="nav-link">收藏</a>
+                <a href="#tools" class="nav-link">工具</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container">
+        <!-- 个人介绍区 -->
+        <section id="home" class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-avatar">
+                    <div class="avatar-circle">
+                        <div class="avatar-inner red"></div>
+                        <div class="avatar-inner yellow"></div>
+                        <div class="avatar-inner blue"></div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">你好，我是<span class="highlight">Zhuanz</span></h1>
+                    <p class="hero-subtitle">艺术爱好者 · 学习者 · 探索者</p>
+                    <div class="hero-tags">
+                        <span class="tag red-bg">包豪斯设计</span>
+                        <span class="tag yellow-bg">艺术史</span>
+                        <span class="tag blue-bg">前端开发</span>
+                        <span class="tag black-bg">四川大学</span>
+                    </div>
+                    <p class="hero-description">
+                        这是一个融合包豪斯设计理念的个人空间。简约、功能、几何美学。
+                        这里是我的数字家园，也是通往网络世界的门户。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快速搜索 -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input type="text" id="searchInput" class="search-input" placeholder="搜索收藏网站或直接输入网址...">
+                <button class="search-btn" id="quickSearch">前往</button>
+            </div>
+        </section>
+
+        <!-- 收藏网站网格 -->
+        <section id="collections" class="collections-section">
+            <div class="section-header">
+                <h2 class="section-title">网站收藏中转站</h2>
+                <p class="section-subtitle">几何排列的快速入口</p>
+            </div>
+            
+            <div class="collections-grid" id="collectionsGrid">
+                <!-- 收藏网站将通过JS动态添加 -->
+            </div>
+
+            <!-- 添加新网站表单 -->
+            <div class="add-collection-form">
+                <h3 class="form-title">添加新网站</h3>
+                <div class="form-grid">
+                    <input type="text" id="siteName" class="form-input" placeholder="网站名称" required>
+                    <input type="url" id="siteUrl" class="form-input" placeholder="https://example.com" required>
+                    <select id="siteCategory" class="form-select">
+                        <option value="work">工作</option>
+                        <option value="study">学习</option>
+                        <option value="life">生活</option>
+                        <option value="art">艺术</option>
+                        <option value="other">其他</option>
+                    </select>
+                    <button class="form-btn" id="addSiteBtn">
+                        <i class="fas fa-plus"></i> 添加
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工具区 -->
+        <section id="tools" class="tools-section">
+            <div class="section-header">
+                <h2 class="section-title">日常工具</h2>
+                <p class="section-subtitle">简约实用的功能模块</p>
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card red-border">
+                    <div class="tool-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="tool-title">今日日程</h3>
+                    <p class="tool-desc">查看和管理今日安排</p>
+                    <div class="tool-content" id="todaySchedule">
+                        <!-- 日程内容通过JS动态添加 -->
+                    </div>
+                </div>
+                
+                <div class="tool-card yellow-border">
+                    <div class="tool-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h3 class="tool-title">快速笔记</h3>
+                    <p class="tool-desc">记录临时想法</p>
+                    <textarea class="note-input" id="quickNote" placeholder="输入你的笔记..."></textarea>
+                    <button class="note-save" id="saveNote">保存</button>
+                </div>
+                
+                <div class="tool-card blue-border">
+                    <div class="tool-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 class="tool-title">链接生成</h3>
+                    <p class="tool-desc">快速创建短链接</p>
+                    <input type="text" class="link-input" id="linkInput" placeholder="输入长链接">
+                    <button class="link-btn" id="generateLink">生成</button>
+                    <div class="link-result" id="linkResult"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bauhaus-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-title">设计理念</h4>
+                    <p class="footer-text">形式服从功能<br>几何美学<br>原色表达</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">功能特性</h4>
+                    <p class="footer-text">网站收藏管理<br>快速导航<br>日常工具集成</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">技术栈</h4>
+                    <p class="footer-text">HTML5 + CSS3<br>JavaScript<br>本地存储</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 个人空间 | 包豪斯风格设计</p>
+                <p class="design-credit">设计灵感：包豪斯学院 (1919-1933)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

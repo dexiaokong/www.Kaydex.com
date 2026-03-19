@@ -1,0 +1,6 @@
+# 如需使用自定义域名，请在此文件中输入你的域名
+# 例如: personal.zhuanz.com
+# 然后按照 DEPLOY.md 中的说明配置 DNS
+
+# 注意：使用 GitHub Pages 时，此文件必须只包含域名，没有 http:// 或 https://
+# 例如: zhuanz.com 或 www.zhuanz.com
